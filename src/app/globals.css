@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────
+   @theme inline inlines hex values at build-time into Tailwind utilities.
+
+   IMPORTANT: Always use text-paper (NOT text-white) for white text on dark
+   backgrounds. text-white maps to --color-white which is undefined here and
+   inherits the body's navy foreground, making it invisible.
+────────────────────────────────────────────────────────────────────────────── */
+@theme inline {
+  /* Brand palette — sampled from the Roofsie reference template */
+  --color-navy:        #1C1B1F;   /* roofsie-black — headings, dark surfaces, footer   */
+  --color-paper:        #FFFFFF;   /* white — text / bg on dark surfaces               */
+  --color-slate:        #6C6B6F;   /* roofsie-gray — body copy, secondary UI           */
+  --color-line:         #E9E5E0;   /* borders, dividers                                */
+  --color-muted:        #9A979E;   /* de-emphasised text                               */
+  --color-background:   #FFFFFF;   /* page background                                  */
+  --color-foreground:   #1C1B1F;   /* default body text                                */
+  --color-blush:        #F4F1EE;   /* roofsie-primary — warm off-white section bg      */
+
+  /* Brand accent scale — approximated from roofsie-base #FF4F47 */
+  --color-brand-50:   #FFF1F0;
+  --color-brand-100:  #FFE1DE;
+  --color-brand-200:  #FFC7C1;
+  --color-brand-300:  #FFA199;
+  --color-brand-400:  #FF7A6E;
+  --color-brand-500:  #FF4F47;
+  --color-brand-600:  #E8382F;
+  --color-brand-700:  #C22820;
+  --color-brand-800:  #9E231D;
+  --color-brand-900:  #7A1D19;
+
+  /* Typefaces — resolved at runtime via Next.js Google Fonts variables */
+  --font-display: var(--font-manrope);
+  --font-sans:    var(--font-manrope);
+}
+
+/* Runtime CSS custom properties (not emitted by @theme inline) */
+:root {
+  --background: #FFFFFF;
+  --foreground: #1C1B1F;
+}
+
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ─── Touch Optimisation (WCAG / Apple HIG) ─────────────────────────────────
+   Eliminates 300 ms tap delay on mobile for links, buttons, and form controls */
+a,
+button,
+[role="button"],
+select,
+input[type="checkbox"],
+input[type="radio"] {
+  touch-action: manipulation;
+}
+
+/* Consistent, short-duration transitions on interactive elements */
+a,
+button {
+  transition:
+    color            0.15s ease-out,
+    background-color 0.15s ease-out,
+    border-color     0.15s ease-out,
+    box-shadow       0.15s ease-out,
+    transform        0.15s ease-out,
+    opacity          0.15s ease-out;
+}
+
+.text-balance { text-wrap: balance; }
+
+::selection { background: rgba(255, 79, 71, 0.2); }
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar         { width: 6px; }
+::-webkit-scrollbar-track   { background: #f1f5f9; }
+::-webkit-scrollbar-thumb   { background: #9a979e; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6c6b6f; }
+
+/* ─── Focus Ring (WCAG 2.1 AA — 2 px, 3 px offset) ───────────────────────── */
+*:focus-visible {
+  outline: 2px solid #E8382F;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
