@@ -94,12 +94,12 @@ export default function Home() {
       </section>
 
       {/* ════════ ABOUT ════════ */}
-      <section aria-labelledby="about-heading" className="bg-white py-20 sm:py-28">
+      <section aria-labelledby="about-heading" className="overflow-x-hidden bg-white py-20 sm:py-28">
         <Container>
           <div className="grid items-center gap-14 lg:grid-cols-2">
             <FadeIn direction="left">
               <div className="relative">
-                <p aria-hidden className="pointer-events-none absolute -left-4 top-8 -z-10 select-none font-display text-8xl font-extrabold uppercase text-navy/4 sm:text-9xl">
+                <p aria-hidden className="pointer-events-none absolute left-0 top-8 -z-10 select-none font-display text-6xl font-extrabold uppercase text-navy/4 sm:text-8xl lg:text-9xl">
                   Roofing
                 </p>
                 <div className="overflow-hidden rounded-4xl">
